@@ -46,29 +46,27 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       linear-gradient(90deg,rgba(167,139,250,.08) 1px,transparent 1px);
     background-size:56px 56px;
     -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
-            mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
-    animation:grid-slide 10s linear infinite;will-change:transform}
-  @keyframes grid-slide{to{transform:translate3d(56px,56px,0)}}
-  .orb{position:absolute;border-radius:50%;will-change:transform,opacity}
-  .orb-1{width:58vmax;height:58vmax;left:-16vmax;top:-22vmax;opacity:.75;
+            mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%)}
+  .orb{position:absolute;border-radius:50%;will-change:transform;contain:strict}
+  .orb-1{width:42vmax;height:42vmax;left:-12vmax;top:-16vmax;opacity:.75;
     background:radial-gradient(circle at 38% 38%,rgba(167,139,250,.85),rgba(124,58,237,.45) 42%,transparent 68%);
     animation:orb-a 13s ease-in-out infinite alternate}
-  .orb-2{width:50vmax;height:50vmax;right:-18vmax;top:6vh;opacity:.7;
+  .orb-2{width:38vmax;height:38vmax;right:-14vmax;top:6vh;opacity:.7;
     background:radial-gradient(circle at 42% 42%,rgba(232,121,249,.8),rgba(192,38,211,.42) 44%,transparent 68%);
     animation:orb-b 15s ease-in-out infinite alternate}
-  .orb-3{width:46vmax;height:46vmax;left:22vw;top:52vh;opacity:.6;
+  .orb-3{width:34vmax;height:34vmax;left:22vw;top:52vh;opacity:.6;
     background:radial-gradient(circle at 40% 40%,rgba(139,92,246,.85),rgba(76,29,149,.45) 46%,transparent 70%);
     animation:orb-c 12s ease-in-out infinite alternate}
-  .orb-4{width:36vmax;height:36vmax;right:8vw;bottom:-16vmax;opacity:.55;
+  .orb-4{width:28vmax;height:28vmax;right:8vw;bottom:-16vmax;opacity:.55;
     background:radial-gradient(circle at 42% 42%,rgba(192,132,252,.8),rgba(109,63,212,.4) 46%,transparent 70%);
     animation:orb-d 14s ease-in-out infinite alternate}
-  @keyframes orb-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(34vw,26vh,0) scale(1.18)}}
-  @keyframes orb-b{from{transform:translate3d(0,0,0) scale(1.12)}to{transform:translate3d(-30vw,34vh,0) scale(.94)}}
-  @keyframes orb-c{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-24vw,-30vh,0) scale(1.2)}}
-  @keyframes orb-d{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-20vw,-26vh,0) scale(1.15)}}
+  @keyframes orb-a{from{transform:translate3d(0,0,0)}to{transform:translate3d(26vw,20vh,0)}}
+  @keyframes orb-b{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24vw,26vh,0)}}
+  @keyframes orb-c{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18vw,-24vh,0)}}
+  @keyframes orb-d{from{transform:translate3d(0,0,0)}to{transform:translate3d(-16vw,-20vh,0)}}
   .particles{position:absolute;inset:0}
   .particles span{position:absolute;bottom:-3vh;border-radius:50%;
-    background:#e9d5ff;box-shadow:0 0 8px 2px rgba(196,170,255,.75);
+    background:#e9d5ff;
     opacity:0;will-change:transform,opacity;animation:rise linear infinite}
   @keyframes rise{
     0%{transform:translate3d(0,0,0);opacity:0}
@@ -89,8 +87,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
 
   
   .nav{position:sticky;top:0;z-index:50;
-    background:rgba(14,8,32,.74);
-    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    background:rgba(14,8,32,.94);
     border-bottom:1px solid var(--line)}
   .nav-in{max-width:var(--max);margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:16px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
@@ -143,13 +140,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   .portrait{margin:0 auto;width:236px;height:236px;border-radius:50%;padding:4px;
     background:conic-gradient(from var(--ring-angle),#c4aaff,#7c3aed 32%,#e879f9 58%,#8b5cf6 82%,#c4aaff);
     box-shadow:0 0 0 6px rgba(139,92,246,.16),0 0 52px rgba(147,51,234,.65),0 22px 44px rgba(0,0,0,.5);
-    transition:transform .35s ease;
-    animation:portrait-ring 7s linear infinite,portrait-glow 3.6s ease-in-out infinite}
-  @keyframes portrait-ring{to{--ring-angle:500deg}}
-  @keyframes portrait-glow{
-    0%,100%{box-shadow:0 0 0 6px rgba(139,92,246,.14),0 0 38px rgba(147,51,234,.5),0 22px 44px rgba(0,0,0,.5)}
-    50%{box-shadow:0 0 0 10px rgba(192,38,211,.22),0 0 68px rgba(192,38,211,.78),0 26px 48px rgba(0,0,0,.5)}
-  }
+    transition:transform .35s ease}
   @media (hover:hover){ .portrait:hover{transform:scale(1.04)} }
   .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:50%;background:#000}
   @media (prefers-reduced-motion: reduce){
@@ -165,7 +156,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
   }
 
   
-  section.wrap{padding-top:80px;padding-bottom:8px;scroll-margin-top:80px}
+  section.wrap{padding-top:80px;padding-bottom:8px;scroll-margin-top:80px;content-visibility:auto;contain-intrinsic-size:auto 900px}
   @media (max-width:640px){ section.wrap{padding-top:56px} }
   h2{font-size:clamp(28px,4vw,38px);font-weight:800}
   h2::after{content:"";display:block;width:66px;height:4px;border-radius:99px;margin-top:14px;

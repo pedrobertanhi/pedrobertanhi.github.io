@@ -2,7 +2,7 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var box = document.getElementById('particles');
     if (!box) return;
-    var count = window.innerWidth < 720 ? 16 : 28;
+    var count = window.innerWidth < 720 ? 10 : 16;
     var frag = document.createDocumentFragment();
     for (var i = 0; i < count; i++) {
       var s = document.createElement('span');
